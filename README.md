@@ -1,14 +1,14 @@
 <div align="center">
 
 
-[![Pogema logo](https://raw.githubusercontent.com/Tviskaron/pogema-pics/main/pogema-logo.svg)](https://github.com/Cognitive-AI-Systems/pogema)    
+[![Pogema logo](https://raw.githubusercontent.com/Tviskaron/pogema-pics/main/pogema-logo-v1.svg)](https://github.com/Cognitive-AI-Systems/pogema)    
 
 **Partially-Observable Grid Environment for Multiple Agents**
 
 [![CodeFactor](https://www.codefactor.io/repository/github/tviskaron/pogema/badge)](https://www.codefactor.io/repository/github/tviskaron/pogema)
 [![Downloads](https://static.pepy.tech/badge/pogema)](https://pepy.tech/project/pogema)
-[![CI](https://github.com/Cognitive-AI-Systems/pogema/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/Cognitive-AI-Systems/pogema/actions/workflows/CI.yml) 
-[![CodeQL](https://github.com/Cognitive-AI-Systems/pogema/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/Cognitive-AI-Systems/pogema/actions/workflows/codeql-analysis.yml)    
+[![CI](https://github.com/CognitiveAISystems/pogema/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/Cognitive-AI-Systems/pogema/actions/workflows/CI.yml) 
+[![CodeQL](https://github.com/CognitiveAISystems/pogema/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/Cognitive-AI-Systems/pogema/actions/workflows/codeql-analysis.yml)    
     
 </div> 
 
@@ -142,13 +142,10 @@ env = pogema_v0(grid_config=grid_config)
 ## Citation
 If you use this repository in your research or wish to cite it, please make a reference to our paper: 
 ```
-@misc{skrynnik2024pogema,
-      title={POGEMA: A Benchmark Platform for Cooperative Multi-Agent Navigation}, 
-      author={Alexey Skrynnik and Anton Andreychuk and Anatolii Borzilov and Alexander Chernyavskiy and Konstantin Yakovlev and Aleksandr Panov},
-      year={2024},
-      eprint={2407.14931},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2407.14931}, 
+@inproceedings{skrynnik2025pogema,
+  title={POGEMA: A Benchmark Platform for Cooperative Multi-Agent Pathfinding},
+  author={Skrynnik, Alexey and Andreychuk, Anton and Borzilov, Anatolii and Chernyavskiy, Alexander and Yakovlev, Konstantin and Panov, Aleksandr},
+  booktitle={The Thirteenth International Conference on Learning Representations},
+  year={2025}
 }
 ```
