@@ -1,7 +1,5 @@
 import functools
 
-import numpy as np
-
 from pogema import GridConfig
 from pogema.envs import _make_pogema
 
@@ -43,7 +41,7 @@ class PogemaParallel:
         observations, info = self.pogema.reset(seed=seed, options=options)
         self.agents = self.possible_agents[:]
         self.num_moves = 0
-        observations = {agent: observations[self.agent_name_mapping[agent]].astype(np.float32) for agent in self.agents}
+        observations = {agent: observations[self.agent_name_mapping[agent]] for agent in self.agents}
         info = {agent_name: agent_info for agent_name, agent_info in zip(self.agents, info)}
         return observations, info
 
@@ -52,8 +50,7 @@ class PogemaParallel:
 
         actions = [actions[agent] if agent in actions else 0 for agent in self.possible_agents]
         observations, rewards, terminated, truncated, infos = self.pogema.step(actions)
-        d_observations = {agent: observations[anm[agent]].astype(np.float32) for agent in
-                          self.agents}
+        d_observations = {agent: observations[anm[agent]] for agent in self.agents}
         d_rewards = {agent: rewards[anm[agent]] for agent in self.agents}
         d_terminated = {agent: terminated[anm[agent]] for agent in self.agents}
         d_truncated = {agent: truncated[anm[agent]] for agent in self.agents}

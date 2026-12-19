@@ -7,6 +7,7 @@ from gymnasium.error import ResetNeeded
 from pogema.generator import generate_from_possible_targets, generate_new_target
 from pogema.grid import Grid, GridLifeLong
 from pogema.grid_config import GridConfig
+from pogema.grid_registry import get_grid, in_registry
 from pogema.wrappers.animation import AnimationWrapper
 from pogema.wrappers.metrics import (
     CSRMetric,
@@ -117,14 +118,20 @@ class Pogema(PogemaBase):
                 target_xy=gymnasium.spaces.Box(low=-1024, high=1024, shape=(2,), dtype=int),
             )
         elif self.grid_config.observation_type == 'MAPF':
+            height, width = grid_config.height, grid_config.width
+            if in_registry(grid_config.map_name):
+                height, width = get_grid(grid_config.map_name).get_obstacles().shape
+            # Global observations include the artificial border on all sides.
+            border = 2 * grid_config.obs_radius
+            global_shape = (height + border, width + border)
             self.observation_space: gymnasium.spaces.Dict = gymnasium.spaces.Dict(
                 obstacles=gymnasium.spaces.Box(0.0, 1.0, shape=(full_size, full_size)),
                 agents=gymnasium.spaces.Box(0.0, 1.0, shape=(full_size, full_size)),
                 xy=gymnasium.spaces.Box(low=-1024, high=1024, shape=(2,), dtype=int),
                 target_xy=gymnasium.spaces.Box(low=-1024, high=1024, shape=(2,), dtype=int),
-                # global_obstacles=None, # todo define shapes of global state variables
-                # global_xy=None,
-                # global_target_xy=None,
+                global_obstacles=gymnasium.spaces.Box(0.0, 1.0, shape=global_shape, dtype=np.float64),
+                global_xy=gymnasium.spaces.Box(low=0, high=np.array(global_shape) - 1, dtype=int),
+                global_target_xy=gymnasium.spaces.Box(low=0, high=np.array(global_shape) - 1, dtype=int),
             )
         else:
             raise ValueError(f"Unknown observation type: {self.grid.config.observation_type}")
