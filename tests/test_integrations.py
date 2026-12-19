@@ -77,3 +77,31 @@ def test_petting_zoo():
         api_test(env(gc), num_cycles=1000, verbose_progress=True)
     except ImportError:
         pass
+
+
+@pytest.mark.parametrize('observation_type', ['default', 'POMAPF', 'MAPF'])
+def test_petting_zoo_observations(observation_type):
+    env = pogema_v0(GridConfig(integration='PettingZoo', observation_type=observation_type,
+                               map='aA...\nb...B\n.....', obs_radius=2, seed=42))
+    first, second = env.possible_agents
+    space = env.observation_space(second)
+    obs, _ = env.reset()
+    assert space.contains(obs[second])
+
+    obs, _, terminated, _, _ = env.step({first: 4, second: 4})
+    assert terminated == {first: True, second: False}
+    assert set(obs) == {first, second}
+    assert space.contains(obs[second])
+
+    obs, *_ = env.step({second: 4})
+    assert set(obs) == {second}
+    assert space.contains(obs[second])
+    if observation_type == 'default':
+        assert obs[second].dtype == np.float32
+    else:
+        assert obs[second]['xy'] == (0, 2)
+        assert obs[second]['target_xy'] == (0, 4)
+        if observation_type == 'MAPF':
+            assert obs[second]['global_obstacles'].shape == (7, 9)
+            assert obs[second]['global_xy'] == (3, 4)
+            assert obs[second]['global_target_xy'] == (3, 6)
