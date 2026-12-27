@@ -27,6 +27,31 @@ def test_astar_agent_basic_pathfinding():
     assert rewards[0] == 1.0
 
 
+def test_stuck_agent_avoids_walls():
+    obstacles = np.ones((3, 3), dtype=bool)
+    obstacles[1, 1] = False
+    obs = dict(xy=(0, 0), target_xy=(0, -2), obstacles=obstacles, agents=np.zeros_like(obstacles))
+    agent = AStarAgent()
+    assert agent.act(obs) == 0
+    assert agent.act(obs) == 0  # No exit.
+
+    obstacles[1, 0] = False
+    for occupied in (False, True):
+        obs['agents'][1, 0] = occupied
+        assert agent.act(obs) == 3  # The only exit is to the left.
+
+
+def test_stuck_batch_agents_use_separate_random_streams():
+    empty = np.zeros((3, 3), dtype=bool)
+    obs = dict(xy=(0, 0), target_xy=(0, 1), obstacles=empty, agents=empty)
+    batch = BatchAStarAgent()
+    actions = [batch.act([obs, obs]) for _ in range(12)]
+    assert any(a != b for a, b in actions)
+
+    batch.reset_states()
+    assert [batch.act([obs, obs]) for _ in range(12)] == actions
+
+
 def test_astar_agent_clear_state():
     """clear_state() should allow reuse across episodes without error."""
     gc = GridConfig(

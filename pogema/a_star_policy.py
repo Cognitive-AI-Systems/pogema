@@ -110,7 +110,13 @@ class AStarAgent:
                 "This usually means a new episode started. Call agent.clear_state() before each new episode."
             )
         if self._saved_xy is not None and h(self._saved_xy, xy) == 0 and xy != target_xy:
-            return self._rnd.integers(len(self._moves))
+            # Other agents can move away in this step, but walls cannot.
+            r = len(obstacles) // 2
+            moves = [
+                action for action, (dx, dy) in enumerate(self._moves[1:], start=1)
+                if not obstacles[r + dx, r + dy]
+            ]
+            return moves[self._rnd.integers(len(moves))] if moves else 0
         self._gm.update(*xy, obstacles)
         path = a_star(xy, target_xy, self._gm, )
         if len(path) <= 1:
@@ -135,7 +141,7 @@ class BatchAStarAgent:
         actions = []
         for idx, obs in enumerate(observations):
             if idx not in self.astar_agents:
-                self.astar_agents[idx] = AStarAgent()
+                self.astar_agents[idx] = AStarAgent(seed=idx)
             actions.append(self.astar_agents[idx].act(obs))
         return actions
 
